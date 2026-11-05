@@ -1,0 +1,27 @@
+{
+  "name": "quiestce-cards",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Generate printable custom cards for the Qui est-ce ? board game from your own photos",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check ."
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "jspdf": "4.2.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.5",
+    "@types/bun": "1.4.4",
+    "typescript": "7.0.2",
+    "vite": "8.3.6"
+  },
+  "packageManager": "bun@1.4.2"
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Crée tes propres cartes Qui est-ce ? à partir de tes photos et imprime-les en recto verso." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❓</text></svg>" />
+    <title>Qui est-ce ? — cartes perso</title>
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Qui est-ce ? <span>cartes perso</span></h1>
+      <p>Tes photos → des cartes prêtes à imprimer en recto verso. Tout reste dans ton navigateur.</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2><span class="step">1</span> Photos</h2>
+        <label id="dropzone" class="dropzone">
+          <input id="file-input" type="file" accept="image/*" multiple hidden />
+          <strong>Glisse tes photos ici</strong> ou clique pour les choisir.
+          <small>Le nom du fichier devient le nom affiché : <code>Yohann.jpg</code> → <b>YOHANN</b></small>
+        </label>
+      </section>
+
+      <section class="panel">
+        <details>
+          <summary>
+            <h2><span class="step">2</span> Uniformiser avec l’IA <small>(optionnel)</small></h2>
+          </summary>
+          <p class="hint">
+            Un modèle d’image d’<a href="https://openrouter.ai/" target="_blank" rel="noopener">OpenRouter</a>
+            redessine chaque photo avec le même cadrage et le même fond. La clé est envoyée uniquement à
+            OpenRouter, depuis ton navigateur. Chaque image est facturée sur ton compte OpenRouter.
+          </p>
+          <div class="form-grid">
+            <label>
+              Clé API OpenRouter
+              <input id="ai-key" type="password" autocomplete="off" placeholder="sk-or-v1-…" />
+            </label>
+            <label class="inline">
+              <input id="ai-remember" type="checkbox" /> Mémoriser la clé sur cet appareil
+            </label>
+            <label>
+              Modèle
+              <select id="ai-model"></select>
+            </label>
+            <label class="wide">
+              Consigne
+              <textarea id="ai-prompt" rows="4"></textarea>
+            </label>
+          </div>
+          <div class="row">
+            <button id="ai-run-all" type="button" class="primary">✨ Uniformiser les photos</button>
+            <button id="ai-reset-prompt" type="button">Consigne par défaut</button>
+          </div>
+          <p id="ai-status" class="status" aria-live="polite"></p>
+        </details>
+      </section>
+
+      <section class="panel">
+        <div class="row spread">
+          <h2><span class="step">3</span> Cartes <span id="card-count"></span></h2>
+          <div class="row">
+            <label class="inline">
+              Aperçu
+              <select id="preview-color">
+                <option value="red">Rouge</option>
+                <option value="green">Vert</option>
+                <option value="blue">Bleu</option>
+              </select>
+            </label>
+            <button id="clear-cards" type="button" class="danger" hidden>Tout supprimer</button>
+          </div>
+        </div>
+        <p class="hint">Glisse sur une carte pour recadrer, double-clic pour réinitialiser.</p>
+        <p id="card-empty" class="empty">Aucune carte pour l’instant.</p>
+        <div id="card-grid" class="card-grid"></div>
+      </section>
+
+      <section class="panel">
+        <h2><span class="step">4</span> Imprimer</h2>
+        <div class="form-grid">
+          <label>
+            Recto verso
+            <select id="export-flip">
+              <option value="long">Retourner sur le bord long (par défaut)</option>
+              <option value="short">Retourner sur le bord court</option>
+            </select>
+          </label>
+          <label>
+            Couleur des cartes à piocher
+            <select id="export-deck-color">
+              <option value="red">Rouge</option>
+              <option value="green">Vert</option>
+              <option value="blue">Bleu</option>
+            </select>
+          </label>
+          <label class="inline">
+            <input id="export-cut-lines" type="checkbox" checked /> Traits de coupe entre les cartes
+          </label>
+        </div>
+        <div class="row export-buttons">
+          <button type="button" data-export="red" class="swatch red">Plateau rouge</button>
+          <button type="button" data-export="green" class="swatch green">Plateau vert</button>
+          <button type="button" data-export="blue" class="swatch blue">Plateau bleu</button>
+          <button type="button" data-export="deck">Cartes à piocher</button>
+          <button type="button" data-export="all" class="primary">Les 4 PDF</button>
+        </div>
+        <p id="export-status" class="status" aria-live="polite"></p>
+        <ul class="hint">
+          <li>Plateau : cartes de 3 × 3,8 cm à glisser dans les supports du jeu. Cartes à piocher : 6,3 × 8,8 cm.</li>
+          <li>Imprime en A4, <b>taille réelle (100 %)</b>, recto verso. Pages impaires = recto, paires = verso.</li>
+          <li>Coupe le long des repères noirs dans les marges : les cartes sont collées, un coup de massicot par ligne.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      Projet perso, non affilié à Hasbro. <a href="https://github.com/HugoGresse/quiestce-cards">Code source</a>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
